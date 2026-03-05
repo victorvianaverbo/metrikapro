@@ -1,188 +1,132 @@
 /**
- * Metodo Zero v20
+ * MetrikaPRO - Landing Page Scripts
+ * Counter animation + AOS init
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  initAOS();
-  initForms();
-  initPhoneInput();
-  initYear();
-});
 
-/* ==========================================
-   AOS
-   ========================================== */
-
-function initAOS() {
+  /* ===== AOS ===== */
   if (typeof AOS !== 'undefined') {
     AOS.init({
-      duration: 800,
+      duration: 700,
       once: true,
-      offset: 50,
-      easing: 'ease-out-cubic',
+      offset: 80,
       disableMutationObserver: true
     });
   }
-}
 
-/* ==========================================
-   FORMULARIOS
-   ========================================== */
+  /* ===== Counter Animation ===== */
+  function animateCounters() {
+    const counters = document.querySelectorAll('[data-count]');
+    if (!counters.length) return;
 
-const tempEmailDomains = [
-  'tempmail', 'guerrillamail', '10minutemail', 'mailinator',
-  'throwaway', 'fakeinbox', 'yopmail', 'trashmail', 'temp-mail',
-  'disposable', 'sharklasers'
-];
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          observer.unobserve(el);
+          runCounter(el);
+        }
+      });
+    }, { threshold: 0.3 });
 
-function isValidEmail(email) {
-  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!regex.test(email)) return false;
-  const domain = email.split('@')[1].toLowerCase();
-  return !tempEmailDomains.some(temp => domain.includes(temp));
-}
+    counters.forEach(el => observer.observe(el));
+  }
 
-function initForms() {
-  document.querySelectorAll('form[data-form]').forEach(form => {
-    form.addEventListener('submit', handleFormSubmit);
-  });
-}
+  function runCounter(el) {
+    const target = parseInt(el.dataset.count, 10);
+    const prefix = el.dataset.prefix || '';
+    const isDecimal = el.dataset.decimal === 'true';
+    const duration = 1500;
+    const startTime = performance.now();
 
-async function handleFormSubmit(e) {
-  e.preventDefault();
+    function update(currentTime) {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      // ease-out
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(eased * target);
 
-  const form = e.target;
-  const btn = form.querySelector('[type="submit"]');
-  const feedback = form.querySelector('.form-feedback');
+      let formatted;
+      if (isDecimal) {
+        const val = (current / 100).toFixed(2);
+        formatted = prefix + val.replace('.', ',');
+      } else {
+        formatted = prefix + current.toLocaleString('pt-BR');
+      }
 
-  // Validacao
-  let valid = true;
-  form.querySelectorAll('[required]').forEach(field => {
-    field.classList.remove('error');
+      el.textContent = formatted;
 
-    if (!field.value.trim()) {
-      field.classList.add('error');
-      valid = false;
-    }
-
-    if (field.type === 'email' && field.value && !isValidEmail(field.value)) {
-      field.classList.add('error');
-      valid = false;
-    }
-
-    if (field.type === 'tel') {
-      const iti = field._iti;
-      if (iti && !iti.isValidNumber()) {
-        field.classList.add('error');
-        valid = false;
+      if (progress < 1) {
+        requestAnimationFrame(update);
       }
     }
-  });
 
-  if (!valid) {
-    showFeedback(feedback, 'error', 'Preencha todos os campos corretamente.');
-    return;
+    requestAnimationFrame(update);
   }
 
-  // Captura nome e email ANTES do envio (form.reset limpa os campos)
-  const nome = form.querySelector('[name="nome"]')?.value || '';
-  const email = form.querySelector('[name="email"]')?.value || '';
+  animateCounters();
 
-  // Telefone internacional - pega instancia do input DESTE form
-  const phone = form.querySelector('input[type="tel"]');
-  if (phone && phone._iti) {
-    phone.value = phone._iti.getNumber();
-  }
+  /* ===== Bar animation on hero chart ===== */
+  function animateHeroBars() {
+    const bars = document.querySelectorAll('.hero .chart-bars .bar');
+    if (!bars.length) return;
 
-  // Envio
-  const originalText = btn.textContent;
-  btn.disabled = true;
-  btn.textContent = 'Enviando...';
+    bars.forEach((bar, i) => {
+      const finalHeight = bar.style.height;
+      bar.style.height = '0%';
+      bar.style.transition = 'none';
 
-  try {
-    const res = await fetch(form.getAttribute('action') || window.location.pathname, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams(new FormData(form)).toString()
+      setTimeout(() => {
+        bar.style.transition = 'height 800ms cubic-bezier(0.34, 1.56, 0.64, 1)';
+        bar.style.height = finalHeight;
+      }, 500 + i * 100);
     });
-
-    if (res.ok) {
-      // Meta Pixel
-      if (typeof fbq === 'function') {
-        fbq('track', 'Lead');
-      }
-
-      // GTM dataLayer
-      if (typeof dataLayer !== 'undefined') {
-        dataLayer.push({ event: 'generate_lead', form_name: form.getAttribute('name') || 'contato', method: 'netlify_form' });
-      }
-
-      // Redirect com parametros
-      const action = form.getAttribute('action');
-      if (action) {
-        const redirectUrl = new URL(action, window.location.origin);
-
-        // Repassa todos os parametros da URL atual (utm_source, fbclid, etc)
-        new URLSearchParams(window.location.search).forEach((value, key) => {
-          redirectUrl.searchParams.set(key, value);
-        });
-
-        // Passa nome e email como parametros
-        if (nome) redirectUrl.searchParams.set('nome', nome);
-        if (email) redirectUrl.searchParams.set('email', email);
-
-        window.location.href = redirectUrl.toString();
-        return;
-      }
-
-      // Fallback: mostrar mensagem (quando nao tem action)
-      showFeedback(feedback, 'success', 'Mensagem enviada com sucesso!');
-      form.reset();
-      if (phone && phone._iti) phone._iti.setNumber('');
-    } else {
-      throw new Error('Erro');
-    }
-  } catch {
-    showFeedback(feedback, 'error', 'Erro ao enviar. Tente novamente.');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = originalText;
   }
-}
 
-function showFeedback(el, type, msg) {
-  if (!el) return;
-  el.className = 'form-feedback ' + type;
-  el.textContent = msg;
-  setTimeout(() => {
-    el.className = 'form-feedback';
-    el.textContent = '';
-  }, 5000);
-}
+  animateHeroBars();
 
-/* ==========================================
-   TELEFONE INTERNACIONAL
-   ========================================== */
+  /* ===== Mobile Nav ===== */
+  const hamburger = document.querySelector('.hamburger');
+  const mobileNav = document.querySelector('.mobile-nav');
+  const closeMenu = document.querySelector('.close-menu');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-links a');
 
-function initPhoneInput() {
-  if (typeof intlTelInput === 'undefined') return;
+  function toggleMenu() {
+    mobileNav.classList.toggle('active');
+    document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+  }
 
-  document.querySelectorAll('input[type="tel"]').forEach(input => {
-    input._iti = intlTelInput(input, {
-      initialCountry: 'br',
-      preferredCountries: ['br', 'us', 'pt'],
-      separateDialCode: true,
-      strictMode: true,
-      loadUtilsOnInit: 'https://cdn.jsdelivr.net/npm/intl-tel-input@24.6.0/build/js/utils.js'
+  if (hamburger && mobileNav) {
+    hamburger.addEventListener('click', toggleMenu);
+    closeMenu.addEventListener('click', toggleMenu);
+    mobileLinks.forEach(link => link.addEventListener('click', () => {
+      mobileNav.classList.remove('active');
+      document.body.style.overflow = '';
+    }));
+  }
+
+  /* ===== FAQ Accordion ===== */
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(item => {
+    const question = item.querySelector('.faq-question');
+    const answer = item.querySelector('.faq-answer');
+
+    question.addEventListener('click', () => {
+      const isOpen = item.classList.contains('active');
+
+      // Close all others
+      faqItems.forEach(other => {
+        other.classList.remove('active');
+        const otherAnswer = other.querySelector('.faq-answer');
+        if (otherAnswer) otherAnswer.style.maxHeight = null;
+      });
+
+      if (!isOpen) {
+        item.classList.add('active');
+        answer.style.maxHeight = answer.scrollHeight + "px";
+      }
     });
   });
-}
 
-/* ==========================================
-   UTILS
-   ========================================== */
-
-function initYear() {
-  const el = document.getElementById('year');
-  if (el) el.textContent = new Date().getFullYear();
-}
+});

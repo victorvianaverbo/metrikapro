@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh repo view victorvianaverbo/leadlove-dash --json name,description,defaultBranchRef,languages)",
+      "Bash(gh repo view victorvianaverbo/leadlove-dash --json defaultBranchRef -q '.defaultBranchRef.name')",
+      "Bash(gh api repos/victorvianaverbo/leadlove-dash/git/trees/main?recursive=1)",
+      "Bash(gh api repos/victorvianaverbo/leadlove-dash/contents/.lovable/plan.md -q '.content')",
+      "Bash(gh api repos/victorvianaverbo/leadlove-dash/contents --jq '.[].name')",
+      "Bash(gh api repos/victorvianaverbo/leadlove-dash/contents/src/App.tsx -q '.content')",
+      "Bash(gh api repos/victorvianaverbo/leadlove-dash/contents/src/main.tsx -q '.content')",
+      "Bash(gh api repos/victorvianaverbo/leadlove-dash/contents/src/pages --jq '.[].name')",
+      "Bash(gh api repos/victorvianaverbo/leadlove-dash/contents/src/pages/Index.tsx -q '.content')"
+    ]
+  }
+}

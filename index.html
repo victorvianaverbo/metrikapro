@@ -1,100 +1,738 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- SEO: Atualizar em /gerar-copy -->
-  <title>Titulo da Pagina</title>
-  <meta name="description" content="Descricao para SEO">
+  <title>MetrikaPRO | A IA que Analisa seu Funil 24/7</title>
+  <meta name="description"
+    content="O sistema de IA que escaneia 100% do seu funil, compara com benchmarks e entrega as 3 ações prioritárias para aumentar seu ROAS hoje.">
 
-  <!-- Open Graph: Atualizar em /gerar-copy -->
-  <meta property="og:title" content="Titulo da Pagina">
-  <meta property="og:description" content="Descricao para SEO">
+  <meta property="og:title" content="MetrikaPRO | A IA que Analisa seu Funil 24/7">
+  <meta property="og:description"
+    content="O sistema de IA que escaneia 100% do seu funil, compara com benchmarks e entrega as 3 ações prioritárias para aumentar seu ROAS hoje.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="">
-  <meta property="og:url" content="">
+  <meta property="og:image" content="https://metrikapro.ai/og-image.jpg">
+  <meta property="og:url" content="https://metrikapro.ai">
 
-  <!-- Favicon: Adicionar em /desenvolver -->
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-
-  <!-- FONTS: Substituir em /gerar-design (NUNCA usar fontes overused) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Preconnect CDNs de bibliotecas -->
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-
-  <!-- AOS -->
-  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
-
-  <!-- intl-tel-input -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@24.6.0/build/css/intlTelInput.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
-
-  <!-- Scripts: defer no head = browser descobre cedo, executa apos DOM parse -->
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.6.0/build/js/intlTelInput.min.js" defer></script>
-  <script src="script.js" defer></script>
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
 </head>
+
 <body>
 
-  <!--
-    ESTRUTURA DA PAGINA
-    ===================
-    Gerada por /gerar-layout e construida por /desenvolver
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <nav class="container nav">
+      <div class="logo">Metrika<span>PRO</span></div>
+      <div class="nav-links">
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#precos">Precos</a>
+        <a href="https://metrikapro.com.br/auth" class="btn btn-ghost">Entrar</a>
+        <a href="#precos" class="btn btn-primary">Comecar Gratis</a>
+      </div>
+      <div class="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+  </header>
 
-    REGRAS:
-    - Cada secao deve ter arquetipo + constraints unicos
-    - NUNCA repetir padroes entre secoes consecutivas
-    - NUNCA usar: hero centralizado generico, 3 cards, grid simetrico
-    - Manter font pairing consistente em toda pagina
-  -->
+  <div class="mobile-nav">
+    <div class="mobile-nav-overlay"></div>
+    <div class="mobile-nav-inner">
+      <button class="close-menu">&times;</button>
+      <div class="mobile-nav-links">
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#faq">FAQ</a>
+        <a href="#precos">Precos</a>
+        <div class="mobile-nav-buttons">
+          <a href="https://metrikapro.com.br/auth" class="btn btn-ghost btn-block">Entrar</a>
+          <a href="#precos" class="btn btn-primary btn-block">Comecar Gratis</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <main>
-    <!-- Conteudo gerado por /desenvolver -->
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Inteligencia Artificial 24/7
+          </div>
+          <h1 class="hero-title">O analista de marketing que trabalha <span>enquanto voce dorme</span></h1>
+          <p class="hero-subtitle">De "nao sei onde esta o problema" para "sei exatamente o que fazer" em 5 minutos.
+            Pare de queimar dinheiro e escale seu ROAS hoje.</p>
+          <div class="hero-cta">
+            <a href="#precos" class="btn btn-primary btn-lg">Comecar 7 Dias Gratis<svg width="16" height="16"
+                viewBox="0 0 16 16" fill="none">
+                <path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></a>
+            <span class="micro-copy">Sem compromisso &bull; Cancele a qualquer momento</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="dash-mockup">
+            <div class="dash-header">
+              <div class="dash-dots"><span></span><span></span><span></span></div>
+              <div class="dash-url">metrikapro.ai/dashboard</div>
+            </div>
+            <div class="dash-body">
+              <div class="dash-stats-row">
+                <div class="dash-mini-stat">
+                  <span class="mini-label">Faturamento</span>
+                  <span class="mini-value">R$ 47.832</span>
+                  <span class="mini-tag up">+18%</span>
+                </div>
+                <div class="dash-mini-stat">
+                  <span class="mini-label">ROAS</span>
+                  <span class="mini-value highlight">5.08</span>
+                  <span class="mini-tag up">+12%</span>
+                </div>
+                <div class="dash-mini-stat">
+                  <span class="mini-label">CPA</span>
+                  <span class="mini-value">R$ 18,40</span>
+                  <span class="mini-tag down">-8%</span>
+                </div>
+              </div>
+              <div class="dash-chart">
+                <div class="chart-bars">
+                  <div class="bar" style="height: 35%"></div>
+                  <div class="bar" style="height: 52%"></div>
+                  <div class="bar" style="height: 44%"></div>
+                  <div class="bar" style="height: 68%"></div>
+                  <div class="bar active" style="height: 88%"></div>
+                  <div class="bar" style="height: 60%"></div>
+                  <div class="bar" style="height: 72%"></div>
+                </div>
+              </div>
+              <div class="dash-ai-tip">
+                <span class="ai-label">IA MetrikaPRO</span>
+                <p>Aumente o orcamento do Conjunto #02 em 20%. CTR 3.2% esta acima do benchmark de 2.1%.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== INTEGRATIONS ===== -->
+    <section class="integrations">
+      <div class="container">
+        <p class="section-label">Integracao nativa com</p>
+        <style>
+          .integration-logos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            align-items: center;
+          }
+
+          .logo-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 20px;
+            color: #94A3B8;
+            transition: all 0.3s;
+            cursor: default;
+          }
+
+          .logo-item svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+            transition: fill 0.3s;
+          }
+
+          .logo-item.kiwify:hover {
+            color: #00E7F9;
+          }
+
+          .logo-item.kiwify:hover svg {
+            fill: #00E7F9;
+          }
+
+          .logo-item.hotmart:hover {
+            color: #F04E23;
+          }
+
+          .logo-item.hotmart:hover svg {
+            fill: #F04E23;
+          }
+
+          .logo-item.guru:hover {
+            color: #00D2DF;
+          }
+
+          .logo-item.guru:hover svg {
+            fill: #00D2DF;
+          }
+
+          .logo-item.eduzz:hover {
+            color: #FFCD00;
+          }
+
+          .logo-item.eduzz:hover svg {
+            fill: #FFCD00;
+          }
+
+          .logo-item.meta:hover {
+            color: #0668E1;
+          }
+
+          .logo-item.meta:hover svg {
+            fill: #0668E1;
+          }
+
+          @media (max-width: 768px) {
+            .integration-logos {
+              gap: 24px;
+            }
+
+            .logo-item {
+              font-size: 16px;
+            }
+
+            .logo-item svg {
+              width: 20px;
+              height: 20px;
+            }
+          }
+        </style>
+        <div class="integration-logos">
+          <div class="logo-item kiwify" data-aos="fade-up" data-aos-delay="0">
+            Kiwify
+          </div>
+          <div class="logo-item hotmart" data-aos="fade-up" data-aos-delay="80">
+            Hotmart
+          </div>
+          <div class="logo-item guru" data-aos="fade-up" data-aos-delay="160">
+            Guru
+          </div>
+          <div class="logo-item eduzz" data-aos="fade-up" data-aos-delay="240">
+            Eduzz
+          </div>
+          <div class="logo-item meta" data-aos="fade-up" data-aos-delay="320">
+            Meta Ads
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BENEFICIOS (Bento Box) ===== -->
+    <section id="funcionalidades" class="benefits">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <h2>Por que escolher o MetrikaPRO?</h2>
+          <p>Inteligencia artificial trabalhando 24/7 para voce tomar decisoes baseadas em dados, nao em palpites.</p>
+        </div>
+        <div class="bento-grid">
+          <!-- Card 1: Grande (span 2) -->
+          <div class="bento-card bento-card--hero" data-aos="fade-up">
+            <div class="bento-card__content">
+              <h3>Analise Inteligente Diaria</h3>
+              <p>Receba todo dia um diagnostico completo. A IA identifica gargalos, compara com benchmarks e sugere o
+                que ajustar.</p>
+              <ul class="check-list">
+                <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>Gargalos identificados automaticamente</li>
+                <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>Comparacao com benchmarks do nicho</li>
+                <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>3 acoes prioritarias por dia</li>
+              </ul>
+            </div>
+            <div class="bento-card__visual">
+              <div class="funnel-visual">
+                <div class="funnel-step"><span class="funnel-bar" style="width: 100%"></span><span
+                    class="funnel-label">Impressoes</span><span class="funnel-pct">42.300</span></div>
+                <div class="funnel-step"><span class="funnel-bar" style="width: 75%"></span><span
+                    class="funnel-label">Cliques</span><span class="funnel-pct">3.172</span></div>
+                <div class="funnel-step"><span class="funnel-bar" style="width: 50%"></span><span
+                    class="funnel-label">LP Views</span><span class="funnel-pct">2.840</span></div>
+                <div class="funnel-step"><span class="funnel-bar" style="width: 28%"></span><span
+                    class="funnel-label">Checkout</span><span class="funnel-pct">412</span></div>
+                <div class="funnel-step"><span class="funnel-bar" style="width: 15%"></span><span
+                    class="funnel-label">Vendas</span><span class="funnel-pct">87</span></div>
+              </div>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="bento-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="bento-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </div>
+            <h3>Tudo em Um So Lugar</h3>
+            <p>Faturamento de multiplas plataformas + gastos do Meta Ads integrados. ROAS e CPA calculados em tempo
+              real.</p>
+          </div>
+          <!-- Card 3 -->
+          <div class="bento-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="bento-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" />
+                <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="1.5" />
+                <path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Escala Profissional</h3>
+            <p>Gerencie seu proprio produto ou dezenas de clientes com dashboards compartilhaveis e white-label.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DASHBOARD (Split Vertical) ===== -->
+    <section class="dashboard-section">
+      <div class="container dashboard-grid">
+        <div class="dashboard-text" data-aos="fade-up">
+          <h2>Acompanhe seus resultados minuto a minuto</h2>
+          <p class="dashboard-desc">Chega de esperar relatorios mensais ou se perder em planilhas complexas. Tenha os
+            numeros que importam na palma da mao.</p>
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <span class="metric-label">Faturamento Total</span>
+              <span class="metric-value" data-count="47832" data-prefix="R$ ">R$ 0</span>
+              <span class="metric-tag">Real-time</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Investimento Meta Ads</span>
+              <span class="metric-value" data-count="9420" data-prefix="R$ ">R$ 0</span>
+              <span class="metric-tag">Sincronizado</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">ROAS Automatico</span>
+              <span class="metric-value accent" data-count="508" data-prefix="" data-decimal="true">0</span>
+              <span class="metric-tag">Faturamento / Investimento</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">CPA</span>
+              <span class="metric-value" data-count="1840" data-prefix="R$ " data-decimal="true">R$ 0</span>
+              <span class="metric-tag">Custo por Aquisicao</span>
+            </div>
+          </div>
+        </div>
+        <div class="dashboard-visual" data-aos="fade-up" data-aos-delay="150">
+          <div class="dash-mockup dash-mockup--dark">
+            <div class="dash-header dash-header--dark">
+              <div class="dash-dots"><span></span><span></span><span></span></div>
+              <div class="dash-url dash-url--dark">metrikapro.ai/dashboard</div>
+            </div>
+            <div class="dash-body--dark">
+              <div class="dark-stats">
+                <div class="dark-stat"><span class="dark-stat-label">Vendas</span><span class="dark-stat-val">87</span>
+                </div>
+                <div class="dark-stat"><span class="dark-stat-label">ROAS</span><span
+                    class="dark-stat-val blue">5.08</span></div>
+                <div class="dark-stat"><span class="dark-stat-label">CPA</span><span class="dark-stat-val">R$18</span>
+                </div>
+                <div class="dark-stat"><span class="dark-stat-label">CTR</span><span class="dark-stat-val">3.2%</span>
+                </div>
+              </div>
+              <div class="dark-chart">
+                <svg viewBox="0 0 300 80" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="darkGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.3" />
+                      <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M0,60 C25,55 50,45 75,40 C100,35 125,38 150,28 C175,18 200,22 225,12 C250,8 275,10 300,5"
+                    fill="none" stroke="#2563EB" stroke-width="2" />
+                  <path
+                    d="M0,60 C25,55 50,45 75,40 C100,35 125,38 150,28 C175,18 200,22 225,12 C250,8 275,10 300,5 L300,80 L0,80Z"
+                    fill="url(#darkGrad)" />
+                  <path d="M0,65 C25,62 50,58 75,55 C100,52 125,54 150,48 C175,42 200,44 225,38 C250,35 275,36 300,32"
+                    fill="none" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3" />
+                </svg>
+              </div>
+              <div class="dark-table">
+                <div class="dark-row"><span>Hoje 14:32</span><span>Venda #1247</span><span class="green">+R$ 497</span>
+                </div>
+                <div class="dark-row"><span>Hoje 13:18</span><span>Venda #1246</span><span class="green">+R$ 297</span>
+                </div>
+                <div class="dark-row"><span>Hoje 11:04</span><span>Venda #1245</span><span class="green">+R$ 497</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COMO FUNCIONA (Steps) ===== -->
+    <section class="steps-section">
+      <div class="container">
+        <h2 class="section-title" data-aos="fade-up">Seu analista de marketing em 3 passos</h2>
+        <div class="steps-list">
+          <div class="step" data-aos="fade-up">
+            <div class="step-left">
+              <span class="step-number">01</span>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-right">
+              <h3>Conecte suas plataformas</h3>
+              <p>Kiwify, Hotmart, Eduzz, Guru + Meta Ads em minutos.</p>
+
+            </div>
+          </div>
+          <div class="step" data-aos="fade-up" data-aos-delay="150">
+            <div class="step-left">
+              <span class="step-number">02</span>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-right">
+              <h3>A IA analisa o funil</h3>
+              <p>Processa engajamento, CTR, taxas de checkout e vendas diariamente.</p>
+              <div class="step-mini-chart">
+                <div class="sbar" style="height: 30%"></div>
+                <div class="sbar" style="height: 50%"></div>
+                <div class="sbar" style="height: 40%"></div>
+                <div class="sbar highlight" style="height: 75%"></div>
+                <div class="sbar" style="height: 55%"></div>
+                <svg class="magnifier" width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M15 15l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="step" data-aos="fade-up" data-aos-delay="300">
+            <div class="step-left">
+              <span class="step-number">03</span>
+            </div>
+            <div class="step-right">
+              <h3>Receba acoes prioritarias</h3>
+              <p>Descubra o gargalo e o plano de acao exato para melhorar seu lucro.</p>
+              <div class="step-notifications">
+                <div class="step-notification step-notification--warning">
+                  <div class="notif-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path
+                        d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                      <line x1="12" y1="9" x2="12" y2="13" />
+                      <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                  </div>
+                  <div class="notif-content">
+                    <span class="notif-title">Conv. LP: <strong>2.8%</strong> (Abaixo)</span>
+                    <span class="notif-desc">Benchmark do nicho é 3.5%</span>
+                  </div>
+                </div>
+                <div class="step-notification step-notification--action mt-12">
+                  <div class="notif-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                    </svg>
+                  </div>
+                  <div class="notif-content">
+                    <span class="notif-title">Ação Prioritária: CTR Baixo</span>
+                    <span class="notif-desc">Otimize o criativo do Conj. #03</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PLANOS ===== -->
+    <section id="precos" class="pricing-section">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <h2>Escolha o plano ideal para sua escala</h2>
+          <p>7 dias gratis em todos os planos. Sua IA comeca a trabalhar hoje.</p>
+        </div>
+        <div class="pricing-grid">
+          <!-- Starter -->
+          <div class="pricing-card" data-aos="fade-up" data-aos-delay="0">
+            <div class="pricing-card__top">
+              <h3>Starter</h3>
+              <p class="pricing-focus">1 projeto</p>
+              <div class="pricing-price"><span class="price-currency">R$</span><span class="price-amount">97</span><span
+                  class="price-period">/mes</span></div>
+              <p class="pricing-trial">7 dias gratis</p>
+            </div>
+            <ul class="pricing-features">
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>Relatorios diarios com IA</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>Identificacao de gargalos</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>Kiwify, Hotmart, Guru, Eduzz</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>Integracao Meta Ads</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>ROAS/CPA automatico</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>Dashboard compartilhavel</li>
+            </ul>
+            <a href="https://metrikapro.com.br/auth?plan=starter" class="btn btn-ghost btn-block">Comecar Gratis</a>
+          </div>
+          <!-- Pro (Destaque) -->
+          <div class="pricing-card pricing-card--featured" data-aos="fade-up" data-aos-delay="80">
+            <div class="pricing-badge">Mais Popular</div>
+            <div class="pricing-card__top">
+              <h3>Pro</h3>
+              <p class="pricing-focus">5 projetos</p>
+              <div class="pricing-price"><span class="price-currency">R$</span><span
+                  class="price-amount">197</span><span class="price-period">/mes</span></div>
+              <p class="pricing-trial">7 dias gratis</p>
+            </div>
+            <ul class="pricing-features">
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>Relatorios diarios com IA</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>Identificacao de gargalos</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>Benchmarks personalizados</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>Kiwify, Hotmart, Guru, Eduzz</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>Integracao Meta Ads</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>Suporte prioritario</li>
+            </ul>
+            <a href="https://metrikapro.com.br/auth?plan=pro" class="btn btn-primary btn-block">Comecar Gratis</a>
+          </div>
+          <!-- Business -->
+          <div class="pricing-card" data-aos="fade-up" data-aos-delay="160">
+            <div class="pricing-card__top">
+              <h3>Business</h3>
+              <p class="pricing-focus">10 projetos</p>
+              <div class="pricing-price"><span class="price-currency">R$</span><span
+                  class="price-amount">397</span><span class="price-period">/mes</span></div>
+              <p class="pricing-trial">7 dias gratis</p>
+            </div>
+            <ul class="pricing-features">
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>Relatorios diarios com IA</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>Acoes prioritarias sugeridas</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>Benchmarks personalizados</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>Todas as integracoes</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>Dashboards para clientes</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>Suporte prioritario</li>
+            </ul>
+            <a href="https://metrikapro.com.br/auth?plan=business" class="btn btn-ghost btn-block">Comecar Gratis</a>
+          </div>
+          <!-- Agencia -->
+          <div class="pricing-card" data-aos="fade-up" data-aos-delay="240">
+            <div class="pricing-card__top">
+              <h3>Agencia</h3>
+              <p class="pricing-focus">Projetos ilimitados</p>
+              <div class="pricing-price"><span class="price-currency">R$</span><span
+                  class="price-amount">997</span><span class="price-period">/mes</span></div>
+              <p class="pricing-trial">7 dias gratis</p>
+            </div>
+            <ul class="pricing-features">
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>Relatorios diarios com IA</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>Acoes prioritarias sugeridas</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>Benchmarks personalizados</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>Todas as integracoes</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>Dashboards white-label</li>
+              <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>Suporte dedicado</li>
+            </ul>
+            <a href="https://metrikapro.com.br/auth?plan=agencia" class="btn btn-ghost btn-block">Comecar Gratis</a>
+          </div>
+        </div>
+
+        <div class="guarantee-box" data-aos="fade-up">
+          <div class="guarantee-icon">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+          </div>
+          <div class="guarantee-content">
+            <h3>Garantia Incondicional de 7 Dias</h3>
+            <p>Conecte seus dados, veja as sugestões da IA e descubra exatamente onde está seu gargalo de vendas. Se
+              você não ficar impressionado com os insights e não quiser continuar, cancele com um clique antes dos 7
+              dias e não pague absolutamente nada.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section id="faq" class="faq-section">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <h2>Perguntas Frequentes</h2>
+          <p>Tudo o que você precisa saber para começar a usar.</p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item" data-aos="fade-up">
+            <div class="faq-question">Quais plataformas o MetrikaPRO integra? <span class="faq-icon"><svg
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 9l6 6 6-6" />
+                </svg></span></div>
+            <div class="faq-answer">
+              <p>Atualmente integramos nativamente com Kiwify, Hotmart, Eduzz, Guru e Meta Ads. Mais integrações estão
+                no nosso roadmap.</p>
+            </div>
+          </div>
+          <div class="faq-item" data-aos="fade-up" data-aos-delay="50">
+            <div class="faq-question">É difícil configurar a ferramenta? <span class="faq-icon"><svg viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 9l6 6 6-6" />
+                </svg></span></div>
+            <div class="faq-answer">
+              <p>Não! Leva menos de 5 minutos. Você só precisa conectar suas contas através do nosso sistema de login
+                com um clique e a IA já começa a processar seus dados instantaneamente.</p>
+            </div>
+          </div>
+          <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+            <div class="faq-question">O cancelamento do trial é fácil mesmo? <span class="faq-icon"><svg
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 9l6 6 6-6" />
+                </svg></span></div>
+            <div class="faq-answer">
+              <p>Sim. Sem chamadas insistentes, sem formulários longos. Você pode cancelar com um clique na área de
+                "Assinatura" do seu painel dentro dos 7 dias e nenhuma cobrança será feita.</p>
+            </div>
+          </div>
+          <div class="faq-item" data-aos="fade-up" data-aos-delay="150">
+            <div class="faq-question">Como a IA identifica os gargalos? <span class="faq-icon"><svg viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 9l6 6 6-6" />
+                </svg></span></div>
+            <div class="faq-answer">
+              <p>A IA analisa as taxas de conversão de cada etapa do seu funil e as compara com métricas padrão do
+                mercado para o mesmo nicho. Quando encontra uma queda acentuada em relação ao limite aceitável, ela
+                sugere especificamente onde intervir.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA FINAL ===== -->
+    <section class="cta-final">
+      <div class="cta-bg-circle cta-bg-circle--1"></div>
+      <div class="cta-bg-circle cta-bg-circle--2"></div>
+      <div class="container">
+        <div class="cta-content" data-aos="fade-up">
+          <h2>Economize horas toda semana com analises automaticas</h2>
+          <p>Comece agora e veja o MetrikaPRO trabalhando pelo seu ROAS em minutos.</p>
+          <a href="#precos" class="btn btn-primary btn-lg btn-breathe">Comecar 7 Dias Gratis<svg width="16" height="16"
+              viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg></a>
+          <span class="micro-copy">Sem compromisso &bull; Cancele a qualquer momento</span>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- FORMULARIO (template) -->
-  <!--
-  <section id="contato" class="section">
-    <div class="container">
-      <h2>Titulo</h2>
-
-      <form name="contato" method="POST" action="/obrigado.html" data-netlify="true" netlify-honeypot="bot-field" data-form>
-        <input type="hidden" name="form-name" value="contato">
-        <p hidden><label>Nao preencha: <input name="bot-field"></label></p>
-
-        <div class="form-group">
-          <label class="form-label" for="nome">Nome</label>
-          <input type="text" id="nome" name="nome" class="form-input" required autocomplete="name">
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="email">E-mail</label>
-          <input type="email" id="email" name="email" class="form-input" required autocomplete="email">
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="telefone">WhatsApp</label>
-          <input type="tel" id="telefone" name="telefone" class="form-input" required autocomplete="tel">
-        </div>
-
-        <div class="form-feedback"></div>
-        <button type="submit" class="btn">Enviar</button>
-      </form>
-    </div>
-  </section>
-  -->
-
+  <!-- ===== FOOTER ===== -->
   <footer class="footer">
-    <div class="container">
-      <p>&copy; <span id="year"></span> Nome. Todos os direitos reservados.</p>
+    <div class="container footer-grid">
+      <div class="footer-logo">Metrika<span>PRO</span></div>
+      <div class="footer-links">
+        <a href="#">Documentacao</a>
+        <span class="footer-sep">&bull;</span>
+        <a href="#">Termos de Uso</a>
+        <span class="footer-sep">&bull;</span>
+        <a href="#">Privacidade</a>
+      </div>
+      <div class="footer-copy">&copy; 2026 MetrikaPRO. Todos os direitos reservados.</div>
     </div>
   </footer>
 
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
+
 </html>
